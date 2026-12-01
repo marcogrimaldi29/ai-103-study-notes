@@ -67,12 +67,12 @@ const notePages = PAGES.filter((p) => p.slug !== '');
     </div>
 
     <div class="footer-col">
-      <h5>Study pages</h5>
+      <h2>Study pages</h2>
       {notePages.map((p) => <a href={href(p.slug)}>{p.label}</a>)}
     </div>
 
     <div class="footer-col">
-      <h5>Official resources</h5>
+      <h2>Official resources</h2>
       <a
         href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103"
         target="_blank"

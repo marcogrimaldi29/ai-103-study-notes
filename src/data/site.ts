@@ -177,6 +177,20 @@ export function pageBySlug(slug: string): NotePage | undefined {
   return PAGES.find((p) => p.slug === slug);
 }
 
+/**
+ * The text-safe shade of a page accent: `var(--s3)` becomes `var(--s3-text)`.
+ * global.css defines one `--sN-text` per `--sN`, dark enough to keep WCAG AA
+ * contrast when the accent is used as a text colour.
+ */
+export function accentText(accent: string): string {
+  return accent.replace(/^var\((--[\w-]+)\)$/, 'var($1-text)');
+}
+
+/** Inline style that gives an element a page's accent and its text shade. */
+export function accentStyle(accent: string): string {
+  return `--accent:${accent};--accent-text:${accentText(accent)}`;
+}
+
 /** Previous / next page for the pager, skipping the home page. */
 export function neighbours(slug: string) {
   const ordered = PAGES.filter((p) => p.slug !== '');

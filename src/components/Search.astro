@@ -294,6 +294,8 @@ const seed = PAGES.map((p) => ({
         li.setAttribute('role', 'option');
         li.setAttribute('aria-selected', 'false');
         li.style.setProperty('--accent', rec.accent);
+        // Text-safe shade for the breadcrumb, mirroring accentText() in site.ts.
+        li.style.setProperty('--accent-text', rec.accent.replace(/\)$/, '-text)'));
 
         const a = document.createElement('a');
         a.href = rec.url + rec.hash;

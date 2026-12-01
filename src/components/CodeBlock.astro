@@ -7,6 +7,11 @@ import { Code } from 'astro:components';
  * Highlighting is done by Shiki at build time, so no highlighter ships to the
  * browser. Both the light and dark themes are emitted inline and swapped by
  * the `html[data-theme="dark"] .astro-code` rule in global.css.
+ *
+ * Theme choice is about contrast: every token colour in github-light-high-contrast
+ * and github-dark-default reaches WCAG AA (4.5:1) on the site's code
+ * backgrounds. The plain github-light/github-dark themes don't (orange, red and
+ * comment tokens fall to 3.3–4.3:1), and nor do github-light-default's comments.
  */
 interface Props {
   code: string;
@@ -20,5 +25,9 @@ const { code, lang = 'python', label } = Astro.props;
 
 <div class="code-block">
   <span class="lang">{label ?? lang}</span>
-  <Code code={code.trim()} lang={lang as any} themes={{ light: 'github-light', dark: 'github-dark' }} />
+  <Code
+    code={code.trim()}
+    lang={lang as any}
+    themes={{ light: 'github-light-high-contrast', dark: 'github-dark-default' }}
+  />
 </div>
