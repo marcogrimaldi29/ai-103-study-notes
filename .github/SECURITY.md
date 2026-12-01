@@ -1,8 +1,8 @@
 # Security Policy
 
 AI-103 Study Notes is a static site built with Astro and published to GitHub Pages. It has no accounts and no sign-in,
-search runs entirely in your browser, and the only thing the site stores is your light or dark theme choice, kept in
-your own browser. Analytics are cookieless, through [Umami](https://umami.is/). The attack surface is small, but security
+search runs entirely in your browser, and the only things the site stores are your theme and sidebar preferences, kept
+in your own browser. Analytics are cookieless, through [Umami](https://umami.is/). The attack surface is small, but security
 reports are still welcome, and I'd rather hear about a problem privately before it's public.
 
 ---
