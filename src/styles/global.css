@@ -32,6 +32,25 @@
   --s6: #b38600; /* Exam tips                  */
   --s7: #2f855a; /* SDK deep dive              */
 
+  /* --- Text shades of the colours above ------------------------------
+     Borders, bars and tints use the colour itself. Text uses these darker
+     shades, which keep WCAG AA contrast (4.5:1) on the light theme's tinted
+     backgrounds. Components get a page's shade as --accent-text, set beside
+     --accent by accentStyle() in src/data/site.ts. */
+  --s0-text: #0f6cbd;
+  --s1-text: #6e4fe0;
+  --s2-text: #c32e70;
+  --s3-text: #067590;
+  --s4-text: #0b7970;
+  --s5-text: #bf3f0d;
+  --s6-text: #8a6700;
+  --s7-text: #2b7a53;
+  --ms-green-text: #0f750f;
+  --ms-amber-text: #775900;
+  --ms-orange-text: #c73601;
+  --ms-red-text: #b42d30;
+  --foundry-magenta-text: #c32e70;
+
   /* --- Light surfaces ----------------------------------------------- */
   --bg: #f4f6fb;
   --bg-glow-1: #e8eefc;
@@ -107,6 +126,21 @@ html[data-theme="dark"] {
   --s5: #ff8a52;
   --s6: #e6b325;
   --s7: #4ec48c;
+
+  /* Dark surfaces: the accents already pass as text, except red on its tint. */
+  --s0-text: var(--s0);
+  --s1-text: var(--s1);
+  --s2-text: var(--s2);
+  --s3-text: var(--s3);
+  --s4-text: var(--s4);
+  --s5-text: var(--s5);
+  --s6-text: var(--s6);
+  --s7-text: var(--s7);
+  --ms-green-text: var(--ms-green);
+  --ms-amber-text: var(--ms-amber);
+  --ms-orange-text: var(--ms-orange);
+  --ms-red-text: #f17477;
+  --foundry-magenta-text: var(--foundry-magenta);
 }
 
 * { box-sizing: border-box; }
@@ -133,6 +167,16 @@ body {
 
 a { color: var(--ms-blue); text-decoration: none; }
 a:hover { text-decoration: underline; }
+
+/* Links inside running text are underlined, so they don't rely on colour alone
+   to stand out from the words around them (WCAG 1.4.1). Navigation, cards, the
+   pager and buttons keep their own styling. */
+.content :is(p, li, td, dd, figcaption) a {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: .18em;
+}
+.content :is(p, li, td, dd, figcaption) a:hover { text-decoration-thickness: 2px; }
 img { max-width: 100%; }
 
 /* Visible, consistent keyboard focus everywhere. */
@@ -274,7 +318,7 @@ img { max-width: 100%; }
 .sm-crumb {
   display: block; font-size: .68rem; font-weight: 800;
   letter-spacing: .07em; text-transform: uppercase;
-  color: var(--accent, var(--foundry-violet)); margin-bottom: 3px;
+  color: var(--accent-text, var(--accent, var(--foundry-violet))); margin-bottom: 3px;
 }
 .sm-title { display: block; font-weight: 650; font-size: .95rem; line-height: 1.35; }
 .sm-snippet {
@@ -437,7 +481,7 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
 }
 .sb-link:hover { background: var(--surface-3); color: var(--text); text-decoration: none; }
 .sb-link[aria-current="page"] {
-  color: var(--accent, var(--foundry-violet));
+  color: var(--accent-text, var(--accent, var(--foundry-violet)));
   background: color-mix(in srgb, var(--accent, var(--foundry-violet)) 10%, transparent);
   border-left-color: var(--accent, var(--foundry-violet));
 }
@@ -446,7 +490,7 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
   display: inline-grid; place-items: center;
   font-size: .72rem; font-weight: 800; line-height: 1;
   background: color-mix(in srgb, var(--accent, var(--ms-blue)) 15%, transparent);
-  color: var(--accent, var(--ms-blue));
+  color: var(--accent-text, var(--accent, var(--ms-blue)));
 }
 .sb-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -507,7 +551,7 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
 }
 .otp-list a:hover { color: var(--text); text-decoration: none; }
 .otp-list a.otp-h3 { padding-left: 14px; font-size: .78rem; }
-.otp-list a.active { color: var(--accent, var(--foundry-violet)); font-weight: 600; }
+.otp-list a.active { color: var(--accent-text, var(--accent, var(--foundry-violet))); font-weight: 600; }
 
 /* The marker slides between entries rather than snapping, which is what makes
    the outline feel like one continuous position indicator. */
@@ -558,7 +602,7 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
 .page-head { border-left: 5px solid var(--accent, var(--ms-blue)); padding: 4px 0 4px 18px; margin-bottom: 10px; }
 .page-head .kicker {
   font-size: .76rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase;
-  color: var(--accent, var(--ms-blue));
+  color: var(--accent-text, var(--accent, var(--ms-blue)));
 }
 .page-head h1 { margin: 5px 0 8px; font-size: 2.05rem; line-height: 1.16; letter-spacing: -.3px; }
 .page-head p { margin: 0; color: var(--text-soft); max-width: 780px; }
@@ -569,7 +613,7 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
   font-size: 1.52rem; margin: 48px 0 14px; padding-bottom: 9px;
   border-bottom: 2px solid var(--border); scroll-margin-top: 84px; letter-spacing: -.2px;
 }
-.content h2 .num { color: var(--accent, var(--ms-blue)); font-weight: 800; margin-right: 9px; }
+.content h2 .num { color: var(--accent-text, var(--accent, var(--ms-blue))); font-weight: 800; margin-right: 9px; }
 .content h3 { font-size: 1.18rem; margin: 32px 0 10px; scroll-margin-top: 84px; color: var(--text); }
 .content h4 { font-size: 1.02rem; margin: 22px 0 8px; color: var(--text-soft); }
 .content p, .content li { color: var(--text-soft); }
@@ -616,18 +660,18 @@ hr.divider { height: 1px; background: var(--border); margin: 34px 0; border: 0; 
 .nav-card:hover::before { width: 7px; }
 .nav-card .nc-badge {
   display: inline-block; font-size: .71rem; font-weight: 800; letter-spacing: .07em;
-  text-transform: uppercase; color: var(--accent, var(--ms-blue)); margin-bottom: 8px;
+  text-transform: uppercase; color: var(--accent-text, var(--accent, var(--ms-blue))); margin-bottom: 8px;
 }
 .nav-card h3 { margin: 0 0 8px; font-size: 1.14rem; }
 .nav-card p { margin: 0 0 14px; color: var(--text-soft); font-size: .91rem; flex: 1; }
 .nav-card .nc-foot { font-size: .81rem; color: var(--text-muted); font-weight: 700; transition: color .22s var(--ease); }
-.nav-card:hover .nc-foot { color: var(--accent, var(--ms-blue)); }
+.nav-card:hover .nc-foot { color: var(--accent-text, var(--accent, var(--ms-blue))); }
 
 /* ===================== Weighting bars ===================== */
 .weight-list { display: flex; flex-direction: column; gap: 17px; }
 .weight-row .wr-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
 .weight-row .wr-name { font-weight: 600; color: var(--text); }
-.weight-row .wr-pct { font-weight: 800; color: var(--accent, var(--ms-blue)); font-variant-numeric: tabular-nums; }
+.weight-row .wr-pct { font-weight: 800; color: var(--accent-text, var(--accent, var(--ms-blue))); font-variant-numeric: tabular-nums; }
 .progress {
   height: 12px; background: var(--surface-3); border-radius: 999px;
   overflow: hidden; border: 1px solid var(--border);
@@ -652,16 +696,15 @@ hr.divider { height: 1px; background: var(--border); margin: 34px 0; border: 0; 
 
 .callout.exam { border-left: 5px solid var(--ms-amber); background: color-mix(in srgb, var(--ms-amber) 10%, var(--surface)); }
 .callout.exam::before { content: "\1F3AF"; }
-.callout.exam .ct-title { color: #8a6800; }
-html[data-theme="dark"] .callout.exam .ct-title { color: var(--ms-amber); }
+.callout.exam .ct-title { color: var(--ms-amber-text); }
 
 .callout.tip { border-left: 5px solid var(--ms-green); background: color-mix(in srgb, var(--ms-green) 9%, var(--surface)); }
 .callout.tip::before { content: "\1F4A1"; }
-.callout.tip .ct-title { color: var(--ms-green); }
+.callout.tip .ct-title { color: var(--ms-green-text); }
 
 .callout.warn { border-left: 5px solid var(--ms-orange); background: color-mix(in srgb, var(--ms-orange) 9%, var(--surface)); }
 .callout.warn::before { content: "\26A0\FE0F"; }
-.callout.warn .ct-title { color: var(--ms-orange); }
+.callout.warn .ct-title { color: var(--ms-orange-text); }
 
 .callout.note { border-left: 5px solid var(--ms-blue); background: color-mix(in srgb, var(--ms-blue) 8%, var(--surface)); }
 .callout.note::before { content: "\1F4D8"; }
@@ -673,7 +716,7 @@ html[data-theme="dark"] .callout.exam .ct-title { color: var(--ms-amber); }
 
 .callout.rename { border-left: 5px solid var(--foundry-magenta); background: color-mix(in srgb, var(--foundry-magenta) 9%, var(--surface)); }
 .callout.rename::before { content: "\1F500"; }
-.callout.rename .ct-title { color: var(--foundry-magenta); }
+.callout.rename .ct-title { color: var(--foundry-magenta-text); }
 
 /* ===================== Tables ===================== */
 .table-wrap {
@@ -714,13 +757,12 @@ table.tbl tbody tr:last-child td { border-bottom: 0; }
 }
 .pill.p-blue    { background: color-mix(in srgb, var(--ms-blue) 17%, transparent); color: var(--ms-blue); }
 .pill.p-violet  { background: color-mix(in srgb, var(--foundry-violet) 18%, transparent); color: var(--foundry-violet); }
-.pill.p-magenta { background: color-mix(in srgb, var(--foundry-magenta) 18%, transparent); color: var(--foundry-magenta); }
-.pill.p-green   { background: color-mix(in srgb, var(--ms-green) 17%, transparent); color: var(--ms-green); }
-.pill.p-amber   { background: color-mix(in srgb, var(--ms-amber) 22%, transparent); color: #8a6800; }
-.pill.p-red     { background: color-mix(in srgb, var(--ms-red) 17%, transparent); color: var(--ms-red); }
+.pill.p-magenta { background: color-mix(in srgb, var(--foundry-magenta) 18%, transparent); color: var(--foundry-magenta-text); }
+.pill.p-green   { background: color-mix(in srgb, var(--ms-green) 17%, transparent); color: var(--ms-green-text); }
+.pill.p-amber   { background: color-mix(in srgb, var(--ms-amber) 22%, transparent); color: var(--ms-amber-text); }
+.pill.p-red     { background: color-mix(in srgb, var(--ms-red) 17%, transparent); color: var(--ms-red-text); }
 .pill.p-teal    { background: color-mix(in srgb, var(--brand-teal) 20%, transparent); color: #0d7d72; }
 .pill.p-gray    { background: var(--surface-3); color: var(--text-muted); }
-html[data-theme="dark"] .pill.p-amber { color: var(--ms-amber); }
 html[data-theme="dark"] .pill.p-teal { color: #35c0ae; }
 
 /* ===================== Figures and diagrams ===================== */
@@ -792,7 +834,7 @@ ol.steps > li::before {
   transition: transform .22s var(--ease), box-shadow .22s var(--ease);
 }
 .stat:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-.stat .s-num { font-size: 1.85rem; font-weight: 800; color: var(--accent, var(--ms-blue)); line-height: 1.1; }
+.stat .s-num { font-size: 1.85rem; font-weight: 800; color: var(--accent-text, var(--accent, var(--ms-blue))); line-height: 1.1; }
 .stat .s-lbl { font-size: .81rem; color: var(--text-muted); margin-top: 6px; }
 
 /* ===================== Pager ===================== */
@@ -843,7 +885,7 @@ ol.steps > li::before {
 .footer-inner { max-width: var(--maxw); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 30px 44px; }
 .footer-col { flex: 1 1 200px; min-width: 0; }
 .footer-col-author { flex: 2.2 1 330px; }
-.footer-inner h5 {
+.footer-inner h2 {
   font-size: .78rem; text-transform: uppercase; letter-spacing: .09em;
   color: var(--text-muted); margin: 0 0 12px;
 }
@@ -853,7 +895,7 @@ ol.steps > li::before {
 .maintainer-badge {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
-  color: var(--ms-green); background: color-mix(in srgb, var(--ms-green) 14%, transparent);
+  color: var(--ms-green-text); background: color-mix(in srgb, var(--ms-green) 14%, transparent);
   border: 1px solid color-mix(in srgb, var(--ms-green) 38%, transparent);
   padding: 3px 10px; border-radius: 999px; margin-bottom: 7px;
 }

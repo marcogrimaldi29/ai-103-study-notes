@@ -124,7 +124,7 @@ const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis"
   <h3 id="two-paths">Two ways to do everything, and how to choose</h3>
   <div class="table-wrap">
     <table class="tbl t-teal">
-      <thead><tr><th></th><th>Azure Language (Foundry Tool)</th><th>Generative prompting</th></tr></thead>
+      <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Azure Language (Foundry Tool)</th><th>Generative prompting</th></tr></thead>
       <tbody>
         <tr><td><strong>Output</strong></td><td>Fixed schema, category labels, <strong>confidence scores</strong>, character offsets</td><td>Whatever you define — free text or a JSON Schema</td></tr>
         <tr><td><strong>Determinism</strong></td><td>High and versionable (you can pin the model version)</td><td>Variable; constrain with temperature 0 and structured outputs</td></tr>
@@ -224,7 +224,7 @@ const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis"
   <h3 id="translation">Translation</h3>
   <div class="table-wrap">
     <table class="tbl t-teal">
-      <thead><tr><th></th><th>Azure Translator</th><th>LLM-powered translation flow</th></tr></thead>
+      <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Azure Translator</th><th>LLM-powered translation flow</th></tr></thead>
       <tbody>
         <tr><td><strong>Coverage</strong></td><td>100+ languages, mature and consistent</td><td>Strong on major languages, weaker on low-resource ones</td></tr>
         <tr><td><strong>Cost at volume</strong></td><td>Per character, low and predictable</td><td>Per token, higher</td></tr>
@@ -302,7 +302,7 @@ const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis"
 
   <div class="table-wrap">
     <table class="tbl t-teal">
-      <thead><tr><th></th><th>Chained STT → model → TTS</th><th>Voice Live API</th></tr></thead>
+      <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Chained STT → model → TTS</th><th>Voice Live API</th></tr></thead>
       <tbody>
         <tr><td><strong>Latency</strong></td><td>Sum of every hop</td><td>Optimised end to end for real-time conversation</td></tr>
         <tr><td><strong>Interruption / barge-in</strong></td><td>You implement it</td><td>Built in</td></tr>

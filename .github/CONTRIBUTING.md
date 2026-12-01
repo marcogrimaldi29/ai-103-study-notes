@@ -68,6 +68,8 @@ Every report fits one of the six types in the issue template:
   every change has to be checked against the documentation before it goes in
 - **For bugs and device issues:** the steps to reproduce it, what you expected and what happened instead, the device,
   operating system and browser, and a screenshot if it shows the problem
+- **For an accessibility barrier:** any assistive technology you use, too. The
+  [accessibility statement](ACCESSIBILITY.md) lists what helps most
 - **Your proposed wording**, if you have it. With pull requests turned off, this is the closest thing to suggesting an
   edit directly
 

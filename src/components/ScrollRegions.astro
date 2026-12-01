@@ -1,0 +1,60 @@
+---
+/**
+ * Makes sideways-scrolling tables and plain code blocks reachable by keyboard.
+ *
+ * Wide comparison tables and the hand-written code blocks scroll horizontally
+ * on narrow screens. Without a tab stop, someone who can't use a mouse or touch
+ * has no way to scroll them (WCAG 2.1.1). Shiki's highlighted <pre> already has
+ * tabindex="0", so only the other containers need help.
+ *
+ * Only containers that actually overflow become focusable, so wide screens get
+ * no extra tab stops. Each one is labelled as a region after the table caption,
+ * the code block's language chip or the nearest heading, so a screen reader
+ * says what has received focus. A ResizeObserver keeps this right as the window
+ * is resized, the font loads or the sidebar folds.
+ */
+---
+
+<script>
+  const SELECTOR = '.table-wrap, .code-block > pre:not(.astro-code)';
+
+  function label(el: HTMLElement): string {
+    if (el.matches('pre')) {
+      const chip = el.parentElement?.querySelector('.lang')?.textContent?.trim();
+      return chip ? `Code: ${chip}` : 'Code';
+    }
+
+    const caption = el.querySelector('caption')?.textContent?.trim();
+    if (caption) return caption;
+
+    let heading = '';
+    for (const h of document.querySelectorAll<HTMLElement>('main h2, main h3')) {
+      if (!(h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
+      heading = h.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+    }
+    return heading ? `Table: ${heading}` : 'Table';
+  }
+
+  function update(el: HTMLElement) {
+    const scrolls = el.scrollWidth > el.clientWidth + 1;
+    const managed = 'scrollRegion' in el.dataset;
+
+    if (scrolls && !managed && !el.hasAttribute('tabindex')) {
+      el.dataset.scrollRegion = '';
+      el.tabIndex = 0;
+      el.setAttribute('role', 'region');
+      el.setAttribute('aria-label', label(el));
+    } else if (!scrolls && managed) {
+      delete el.dataset.scrollRegion;
+      el.removeAttribute('tabindex');
+      el.removeAttribute('role');
+      el.removeAttribute('aria-label');
+    }
+  }
+
+  const observer = new ResizeObserver((entries) => {
+    for (const entry of entries) update(entry.target as HTMLElement);
+  });
+
+  for (const el of document.querySelectorAll<HTMLElement>(SELECTOR)) observer.observe(el);
+</script>
