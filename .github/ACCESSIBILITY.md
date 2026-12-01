@@ -88,7 +88,7 @@ send me a private message on [LinkedIn](https://www.linkedin.com/in/marco-grimal
 ## 🔄 What Happens Next
 
 Barriers that stop you reading or moving around the notes come first, ahead of other site bugs and content
-suggestions. I maintain the site on my own, so fixes are best effort, as the [contributing guide](CONTRIBUTING.md)
+suggestions. I maintain the site on my own, so fixes are best effort, as the [contributing guide](https://github.com/marcogrimaldi29/ai-103-study-notes/blob/main/.github/CONTRIBUTING.md)
 explains. If a fix will take a while, I'll suggest a workaround on the issue where there is one.
 
 ---
