@@ -34,17 +34,19 @@
 
   /* --- Text shades of the colours above ------------------------------
      Borders, bars and tints use the colour itself. Text uses these darker
-     shades, which keep WCAG AA contrast (4.5:1) on the light theme's tinted
-     backgrounds. Components get a page's shade as --accent-text, set beside
-     --accent by accentStyle() in src/data/site.ts. */
-  --s0-text: #0f6cbd;
-  --s1-text: #6e4fe0;
-  --s2-text: #c32e70;
-  --s3-text: #067590;
-  --s4-text: #0b7970;
-  --s5-text: #bf3f0d;
-  --s6-text: #8a6700;
-  --s7-text: #2b7a53;
+     shades, which keep WCAG AA contrast (4.5:1) even on the heaviest tint
+     they sit on: the sidebar rail badge of the current page, where the
+     link's 10% tint and the badge's 15% tint stack. Components get a page's
+     shade as --accent-text, set beside --accent by accentStyle() in
+     src/data/site.ts. */
+  --s0-text: #0d5ea5;
+  --s1-text: #603edd;
+  --s2-text: #aa2862;
+  --s3-text: #056981;
+  --s4-text: #0a6d65;
+  --s5-text: #aa380c;
+  --s6-text: #805f00;
+  --s7-text: #266b49;
   --ms-green-text: #0f750f;
   --ms-amber-text: #775900;
   --ms-orange-text: #c73601;
@@ -127,10 +129,12 @@ html[data-theme="dark"] {
   --s6: #e6b325;
   --s7: #4ec48c;
 
-  /* Dark surfaces: the accents already pass as text, except red on its tint. */
-  --s0-text: var(--s0);
-  --s1-text: var(--s1);
-  --s2-text: var(--s2);
+  /* Dark surfaces: most accents already pass as text. Azure blue, Foundry
+     violet and magenta need a touch more lightness on the current page's
+     stacked tint, and red on its own tint. */
+  --s0-text: #59a9e9;
+  --s1-text: #a894f6;
+  --s2-text: #f378ac;
   --s3-text: var(--s3);
   --s4-text: var(--s4);
   --s5-text: var(--s5);
@@ -285,6 +289,10 @@ img { max-width: 100%; }
   font: inherit; font-size: 1rem; color: var(--text);
 }
 .sm-input::placeholder { color: var(--text-muted); }
+/* The input itself drops the outline, so the field shows focus instead: an
+   underline in the focus colour, which stays visible while you type and when
+   you tab back from the Esc button (WCAG 2.4.7). */
+.sm-field:has(.sm-input:focus-visible) { box-shadow: inset 0 -2px 0 var(--foundry-violet); }
 .sm-input::-webkit-search-cancel-button { display: none; }
 .sm-close {
   flex: none; font: inherit; font-size: .68rem; font-weight: 700; letter-spacing: .06em;
@@ -326,9 +334,14 @@ img { max-width: 100%; }
   color: var(--text-muted);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
+/* The active row's tint darkens the background, so its snippet moves up from
+   muted to soft text to keep 4.5:1. */
+.sm-hit.active .sm-snippet { color: var(--text-soft); }
+/* Matches take the full text colour: muted text on the amber highlight falls
+   below 4.5:1. */
 .sm-results mark {
   background: color-mix(in srgb, var(--ms-amber) 34%, transparent);
-  color: inherit; border-radius: 3px; padding: 0 1px; font-weight: 650;
+  color: var(--text); border-radius: 3px; padding: 0 1px; font-weight: 650;
 }
 
 .sm-foot {
@@ -485,6 +498,8 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
   background: color-mix(in srgb, var(--accent, var(--foundry-violet)) 10%, transparent);
   border-left-color: var(--accent, var(--foundry-violet));
 }
+/* The badge is the only label left in the collapsed rail, so it is held to the
+   same contrast as text: --accent-text over the stacked tints. */
 .sb-rail {
   flex: none; width: 22px; height: 22px; border-radius: 6px;
   display: inline-grid; place-items: center;
@@ -510,8 +525,14 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
    icon-only column inside a 320px drawer is unreadable and offers no way back. */
 @media (min-width: 981px) {
   .layout[data-sidebar="collapsed"] .sb-head .sb-title,
-  .layout[data-sidebar="collapsed"] .sb-group-label,
-  .layout[data-sidebar="collapsed"] .sb-text { display: none; }
+  .layout[data-sidebar="collapsed"] .sb-group-label { display: none; }
+  /* The label leaves the screen but stays in the accessibility tree, because
+     it is the link's only name: the badge is aria-hidden, so display: none
+     would leave every link in the folded rail without a name (WCAG 4.1.2). */
+  .layout[data-sidebar="collapsed"] .sb-text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
   .layout[data-sidebar="collapsed"] .sb-head { padding: 10px 6px; justify-content: center; }
   .layout[data-sidebar="collapsed"] .sb-scroll { padding: 10px 6px; }
   .layout[data-sidebar="collapsed"] .sb-link { justify-content: center; padding: 8px 4px; border-left-width: 0; }
@@ -568,12 +589,15 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
   position: relative; overflow: hidden;
   border-radius: 20px; padding: 56px 46px;
   color: #fff; box-shadow: var(--shadow-lg); margin-bottom: 34px;
-  background: linear-gradient(120deg, #3a1d84 0%, #0a3a66 32%, #0f6cbd 58%, #0d9488 82%, #2fb573 100%);
+  /* Violet through navy and blue to teal and green. The blue, teal and green
+     stops are deep enough that white text keeps 4.5:1 wherever it runs over
+     them, glow and watermark included, from 320px to wide desktops. */
+  background: linear-gradient(120deg, #3a1d84 0%, #0a3a66 32%, #0c5ea6 58%, #08655e 82%, #0f6845 100%);
 }
 .hero::after {
   content: ""; position: absolute; inset: 0; opacity: .3; pointer-events: none;
   background-image:
-    radial-gradient(circle at 78% 18%, rgba(255,255,255,.42), transparent 38%),
+    radial-gradient(circle at 78% 18%, rgba(255,255,255,.2), transparent 38%),
     repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 2px, transparent 2px 22px);
 }
 /* Faint watermark of the sunrise brand mark. */
@@ -586,15 +610,17 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
 }
 .hero > * { position: relative; z-index: 1; }
 .hero h1 { margin: 0 0 12px; font-size: 2.55rem; line-height: 1.08; font-weight: 700; letter-spacing: -.6px; }
-.hero p { margin: 0; font-size: 1.1rem; max-width: 730px; color: rgba(255,255,255,.93); }
+.hero p { margin: 0; font-size: 1.1rem; max-width: 730px; color: #fff; }
+/* The chips are tinted navy rather than white: a white tint lifts the
+   background under the white label, which is what dropped them to 2.2–4:1. */
 .hero .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
   font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .13em;
-  background: rgba(255,255,255,.2); padding: 5px 13px; border-radius: 999px; margin-bottom: 16px;
+  background: rgba(10, 58, 102, .3); padding: 5px 13px; border-radius: 999px; margin-bottom: 16px;
 }
 .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .hero-meta span {
-  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.24);
+  background: rgba(10, 58, 102, .3); border: 1px solid rgba(255,255,255,.24);
   padding: 6px 13px; border-radius: 999px; font-size: .84rem; font-weight: 600;
 }
 
@@ -733,10 +759,13 @@ table.tbl thead th {
 }
 table.tbl.t-violet  thead th { background: linear-gradient(180deg, #6e4fe0, #4c32ad); }
 table.tbl.t-magenta thead th { background: linear-gradient(180deg, #d6337b, #a11f58); }
-table.tbl.t-cyan    thead th { background: linear-gradient(180deg, #0891b2, #066a83); }
-table.tbl.t-teal    thead th { background: linear-gradient(180deg, #0d9488, #096b62); }
-table.tbl.t-orange  thead th { background: linear-gradient(180deg, #d9480f, #a5350a); }
-table.tbl.t-amber   thead th { background: linear-gradient(180deg, #b38600, #8a6800); }
+/* Cyan, teal, orange and amber start a step darker than their accents: white
+   on #0891b2, #0d9488, #d9480f and #b38600 is only 3.3–4.3:1, and a header
+   that wraps puts its first line near the top of the gradient. */
+table.tbl.t-cyan    thead th { background: linear-gradient(180deg, #066a83, #055265); }
+table.tbl.t-teal    thead th { background: linear-gradient(180deg, #096b62, #07524b); }
+table.tbl.t-orange  thead th { background: linear-gradient(180deg, #a5350a, #7f2908); }
+table.tbl.t-amber   thead th { background: linear-gradient(180deg, #8a6800, #6b5000); }
 table.tbl.t-green   thead th { background: linear-gradient(180deg, #2f855a, #22633f); }
 table.tbl.t-slate   thead th { background: linear-gradient(180deg, #4a5568, #2d3748); }
 table.tbl td, table.tbl th {
@@ -822,9 +851,14 @@ ol.steps > li::before {
   counter-increment: step; content: counter(step);
   position: absolute; left: 0; top: 0;
   width: 30px; height: 30px; border-radius: 50%;
-  background: var(--accent, var(--ms-blue)); color: #fff;
+  /* The circle holds text, so it takes the text shade of the accent: white
+     on the cyan, teal, orange and amber accents themselves is under 4.5:1. */
+  background: var(--accent-text, var(--accent, var(--ms-blue))); color: #fff;
   display: grid; place-items: center; font-weight: 700; font-size: .88rem;
 }
+/* The dark theme's accents are light, so the step number flips to the page's
+   near-black: white on them falls below 3:1. */
+html[data-theme="dark"] ol.steps > li::before { color: var(--bg); }
 
 /* ===================== Stats ===================== */
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin: 22px 0; }
@@ -862,6 +896,9 @@ ol.steps > li::before {
   box-shadow: var(--shadow-md);
 }
 .float-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+/* Still in the Tab order while hidden (a backwards Tab from the top of the page
+   lands on Back to top), so keyboard focus reveals the button (WCAG 2.4.7). */
+.float-btn:focus-visible { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
 .float-btn.show:hover { transform: translateY(-2px) scale(1.06); }
 .float-btn svg { width: 18px; height: 18px; }
 .float-top { bottom: 22px; }

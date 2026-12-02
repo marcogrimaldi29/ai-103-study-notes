@@ -38,14 +38,31 @@ about a barrier.
 
 ## 🔍 Latest Check
 
-**December 1, 2026.** I checked all nine pages in both themes with [axe-core](https://github.com/dequelabs/axe-core)
-4.10.2 against the WCAG 2.0, 2.1 and 2.2 Level A and AA rules and axe's best-practice rules, at desktop width and at
-320 pixels. By hand, I also checked keyboard order and focus, reflow, and how diagrams and tables are marked up.
+**December 2, 2026.** This follow-up re-checks the site after the December 1 check. That check fixed low-contrast
+callout titles, table labels and code highlighting, links that stood out by colour alone and tables that couldn't take
+keyboard focus, and found no violations. But axe can't measure text on gradients or in generated content, and that
+check didn't open search, fold the sidebar or tab backwards from the top of a page. A wider check of the sister SC-500
+site, which shares this code, showed what that left out.
 
-The first pass found three kinds of WCAG failure: text with too little contrast (callout titles, table labels, the
-current page in the sidebar and code highlighting), links that stood out by colour alone, and sideways-scrolling tables
-that couldn't take keyboard focus. It also found a few best-practice issues. All of them were fixed, and the re-check
-found no violations.
+So I checked all nine pages again in both themes with [axe-core](https://github.com/dequelabs/axe-core) 4.14.1 against
+the WCAG 2.0, 2.1 and 2.2 Level A and AA rules and axe's best-practice rules, at desktop width (1,280 pixels) and at 320
+pixels, loading each page fresh in each theme. I also ran it on the search dialog with results showing, on the open
+navigation drawer and with the sidebar folded to its icon rail. I measured the text that axe can't separately: the home
+page banner at widths from 320 to 1,600 pixels, table headers, the numbers in numbered steps and the sidebar badges. By
+hand, I also checked keyboard focus in search and when tabbing backwards from the top of a page.
+
+It found these WCAG failures, all missed on December 1:
+
+- **Contrast (1.4.3):** text on the home page banner, the sidebar badges in both themes, the cyan, teal, orange and amber
+  table headers, search highlights and the selected result's snippet, and the numbers in numbered steps on the Skill 4 and Skill 5 pages, and on every
+  page with steps in the dark theme
+- **Name, role and value (4.1.2):** each search result put a link inside a list option, and with the sidebar folded to
+  its icon rail, its links had no accessible name
+- **Label in name (2.5.3):** the search close button showed "Esc" but was named "Close search"
+- **Focus visible (2.4.7):** the search box had no focus indicator, and **Back to top** could take focus while hidden
+
+All of them were fixed. A re-check of the same pages, themes, widths and states found no violations, and every
+measured text now reaches at least 4.5:1, or 3:1 for large text.
 
 Automated tools catch only part of what matters, so treat this as a self-assessment, not a guarantee.
 
@@ -93,4 +110,4 @@ explains. If a fix will take a while, I'll suggest a workaround on the issue whe
 
 ---
 
-*Last reviewed: December 1, 2026.*
+*Last reviewed: December 2, 2026.*
